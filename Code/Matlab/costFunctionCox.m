@@ -16,6 +16,7 @@ R2 = theta_hat'*L1*theta_hat/2;
 %%
 % J = sum([- y_train' * log(hx) - (1 -  y_train)' * log(1 - hx)]) + lambda_opt*alpha_opt*R1 + lambda_opt*(1-alpha_opt)*R2;
 % J = sum( max(0, 1-y_train'*z) ) + lambda_opt*alpha_opt*R1 + lambda_opt*(1-alpha_opt)*R2;
-J = - ystatus' * ( z - log_sum_exp( z'* R_matrix') ) + lambda_opt*alpha_opt*R1 + lambda_opt*(1-alpha_opt)*R2;
+% J = - ystatus' * ( z - log_sum_exp( z'* R_matrix') ) + lambda_opt*alpha_opt*R1 + lambda_opt*(1-alpha_opt)*R2;  % original, debugged below
+J = - ystatus' * ( z - max(z) - log( exp(z' - max(z)) * R_matrix' )' ) + lambda_opt*alpha_opt*R1 + lambda_opt*(1-alpha_opt)*R2;
 
 return

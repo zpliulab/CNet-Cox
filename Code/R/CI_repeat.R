@@ -314,7 +314,7 @@ Data$status<-factor(Data$status)
 summary(Data$status)
 
 ## step 1:
-y <- Surv(time=Data$time, event=Data$status==0)  
+y <- Surv(time=Data$time, event=Data$status==1)  
 
 ## step 2: Uni_cox_model
 Uni_cox_model<- function(x){

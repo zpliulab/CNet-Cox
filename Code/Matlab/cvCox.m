@@ -80,7 +80,7 @@ eval(fnw);
 fnw=['R_matrixnot',int2str(nfold),'= RiskMatrix(ytimenot',int2str(nfold),');'];
 eval(fnw);
 for i=2:(nfold-1)
-fnw=['ytimenot',int2str(i),'=[ytime(1:(floor(dimn/nfold))*(',int2str(i),'-1)); y((floor(dimn/nfold)*i+1):dimn, 1)];'];
+fnw=['ytimenot',int2str(i),'=[ytime(1:(floor(dimn/nfold))*(',int2str(i),'-1)); ytime((floor(dimn/nfold)*i+1):dimn, 1)];'];
 eval(fnw);
 fnw=['R_matrixnot',int2str(i),'= RiskMatrix(ytimenot',int2str(i),');'];
 eval(fnw);
@@ -104,7 +104,7 @@ for i=1:nfold
 %     fnw=['r(',int2str(i),',',int2str(j),')=norm((transpose(y',int2str(i),')-sign(transpose(Theta)*x',int2str(i),'+ Theta0)),2);'];
 %  y1'*( transpose(x1)*Theta+Theta0 -transpose(log( exp(transpose(Theta)*x1+Theta0) * transpose(R_matrix1) )))
 %  transpose(ystatus_train)*((X_train*Theta + Theta0) - transpose(log( exp(transpose(Theta)*transpose(X_train)+Theta0) *transpose(R_matrix) )))
-    fnw=['r(',int2str(i),',',int2str(j),')=transpose(y)*((transpose(X)*Theta + Theta0) - transpose(log( exp(transpose(Theta)*X+Theta0) *transpose(R_matrix) ))) - transpose(y',int2str(i),') *(transpose(x',int2str(i),')*Theta+Theta0 - transpose( log( exp(transpose(Theta)*x',int2str(i),'+ Theta0) * transpose(R_matrix',int2str(i),')) ));'];
+    fnw=['r(',int2str(i),',',int2str(j),')=-( transpose(y)*((transpose(X)*Theta + Theta0) - transpose(log( exp(transpose(Theta)*X+Theta0) *transpose(R_matrix) ))) - transpose(ynot',int2str(i),') *(transpose(xnot',int2str(i),')*Theta+Theta0 - transpose( log( exp(transpose(Theta)*xnot',int2str(i),'+ Theta0) * transpose(R_matrixnot',int2str(i),')) )) );'];
     eval(fnw); 
  end
 end

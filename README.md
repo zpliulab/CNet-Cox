@@ -11,6 +11,7 @@
 * A **C**onnected **Net**work-regularized **Cox** roportional hazards model (**CNet-Cox**) is proposed to perform **feature selection**.
 * In real-world **breast cancer (BRCA) dataset**, we validated the CNet-Cox model is efficient to identify the **connected-network-structured features** that can serve as **prognostic biomarkers**.
 * In the comparison study, we also proved the proposed **CNet-Cox** results in better classification performance and feature interpretability than other seven method named **ENet-Cox**, **Lasso-Cox**, **L0-Cox**, **L1/2-Cox**, **SCAD-Cox**, **MCP-Cox** and **Ridge-Cox**.
+* For new projects, we recommend our new **Python package [CNet](https://github.com/LingyuLi-math/CNet)**, a unified and easy-to-use framework that includes **CNet-Cox**.
 * If you have any questions about **CNet-Cox**, please directly contact the corresponding author [Prof. Zhi-Ping Liu](https://scholar.google.com/citations?user=zkBXb_kAAAAJ&hl=zh-CN&oi=ao) with the E-mail: zpliu AT sdu.edu.cn
 
 <!--END_SECTION:news-->
@@ -71,7 +72,7 @@ The **number (0), (1), ...** represents the order in which the program runs in o
 <!--START_SECTION:news-->
 
 * (0) ``MyFunctions.R`` and ``myoverlap_separate2GroupsCox.R`` -- The core function used in the subsequent analysis scripts.
-* (1) ``CI_repeat.R`` -- Feature network of CNet-Cox (Fig. 2B); Survival analysis of 68 prognostic  markers (Fig. 2G); Univariate and multivariate Cox analysis (Tab. S4); Anthracycline-sensitive validation (Fig. 3F,G); Internal validation using six-gene PRS (Fig. 4B); Overlap of oncotype21 and mamamprint70 (Fig. 6G-H).
+* (1) ``CI_repeat.R`` -- Feature network of CNet-Cox (Fig. 2B); Survival analysis of 68 prognostic  markers (Fig. 2G); Univariate and multivariate Cox analysis (Tab. S4) **[Updated]**; Anthracycline-sensitive validation (Fig. 3F,G); Internal validation using six-gene PRS (Fig. 4B); Overlap of oncotype21 and mamamprint70 (Fig. 6G-H).
 * (2) ``feature_select_GEO.R`` -- Select expression of six genes in PRS (with time and clinical information; [8*159]) from external GEO datasets. **Input**: Data/Independent_data. **Output**: Data/Feature_data/Data_GEO.
 * (3) ``feature_survival_external_index.R`` -- Calculate PRS values based on PRS in Eq. (1) on external GEO datasets (from *feature_select_GEO.R*).
 * (4) ``GSE96058_expr.R``  --  [For revision] External validation using new breast cancer subtype dataset, CNet-Cox gets good prognostic risk prediction using PRS index for ER+ and TNBC patients.
@@ -93,23 +94,23 @@ The **number (0), (1), ...** represents the order in which the program runs in o
 
 <!-- [UPDATED] START: log_sum_exp -->
 
-> **[Updated] Where is ``log_sum_exp``?** ``log_sum_exp`` (used in ``costFunctionCox.m``, ``LogitisLapCox.m`` and ``LogitisLapCoxexample.m``) is **not** defined in this repository. It is a built-in function of the third-party **CVX** toolbox and becomes available once CVX is installed as described below. To check, run ``which log_sum_exp`` in MATLAB: it should point to a file inside your ``cvx`` folder. If MATLAB reports **Unrecognized function or variable 'log_sum_exp'.**, CVX has not been installed or is not on the MATLAB path.
+> **Where is ``log_sum_exp``?** ``log_sum_exp`` (used in ``LogitisLapCox.m`` and ``LogitisLapCoxexample.m``) is **not** defined in this repository. It is a built-in function of the third-party **CVX** toolbox and becomes available once CVX is installed as described below. To check, run ``which log_sum_exp`` in MATLAB: it should point to a file inside your ``cvx`` folder. If MATLAB reports **Unrecognized function or variable 'log_sum_exp'.**, CVX has not been installed or is not on the MATLAB path.
 
 <!-- [UPDATED] END -->
 
 <!-- [UPDATED] START: bundled cvx package -->
 
-> **[Updated]** For convenience, the ``cvx`` package for MATLAB on macOS (Intel, 64-bit) is now included in this repository as ``Code/cvx-maci64.zip``. Users on Linux or Windows still need to download the matching bundle from the CVX website (Option B).
+> For convenience, the ``cvx`` package for MATLAB on macOS (Intel, 64-bit) is now included in this repository as ``Code/cvx-maci64.zip``. Users on Linux or Windows still need to download the matching bundle from the CVX website (Option B).
 >
 > ```
 > Code
-> ├── cvx-maci64.zip   # [Updated] cvx package for MATLAB on macOS
+> ├── cvx-maci64.zip   # cvx package for MATLAB on macOS
 > ├── Matlab
 > ├── Python
 > └── R
 > ```
 
-- **[Updated] Option A - Use the bundled package (macOS).** Unzip ``Code/cvx-maci64.zip`` and move the resulting ``cvx`` folder into the ``toolbox`` folder of your MATLAB installation (or any directory you prefer), for example:
+- **Option A - Use the bundled package (macOS).** Unzip ``Code/cvx-maci64.zip`` and move the resulting ``cvx`` folder into the ``toolbox`` folder of your MATLAB installation (or any directory you prefer), for example:
 
 ```bash
 cd CNet-Cox/Code
@@ -130,7 +131,7 @@ cvx_setup
 
 <!-- [UPDATED] START: server / no write permission -->
 
-- **[Updated] On a server or without admin rights.** If you cannot write to the MATLAB installation folder (e.g., on a shared server), put the ``cvx`` folder in your home directory (e.g., ``~/cvx``) and run ``cvx_setup`` from there. To keep ``cvx`` available in later MATLAB sessions, run ``savepath`` after ``cvx_setup``. If ``savepath`` is not permitted, add ``addpath(genpath('~/cvx'))`` to your ``startup.m``.
+- **On a server or without admin rights.** If you cannot write to the MATLAB installation folder (e.g., on a shared server), put the ``cvx`` folder in your home directory (e.g., ``~/cvx``) and run ``cvx_setup`` from there. To keep ``cvx`` available in later MATLAB sessions, run ``savepath`` after ``cvx_setup``. If ``savepath`` is not permitted, add ``addpath(genpath('~/cvx'))`` to your ``startup.m``.
 
 <!-- [UPDATED] END -->
 
@@ -143,11 +144,11 @@ matlab -r Coxmain.m
 ```
 
 * (1) ``Coxmain.m`` -- main function.
-* (2) ``costFunctionCox.m`` -- Objective function. **[Updated]** ``log_sum_exp`` here is provided by the CVX toolbox (see the note above).
-* (3) ``cvCox.m`` -- Cross validation to select optimal parameters.
+* (2) ``costFunctionCox.m`` -- Objective function. **[Updated]** Debugged to follow Eq. (13) of the paper.
+* (3) ``cvCox.m`` -- Cross validation to select optimal parameters. **[Updated]** Debugged.
 * (4) ``cvCoxexample.m`` -- Cross validation to select optimal parameters - an example.
 * (5) ``Laplcian_Matrix.m`` -- Laplacian matrix according to the adjacency matrix.
-* (6) ``LogitisLapCox.m`` -- LogitisLap function for CV.
+* (6) ``LogitisLapCox.m`` -- LogitisLap function for CV. **[Updated]** Debugged.
 * (7) ``LogitisLapCoxexample.m`` -- LogitisLap function for CV - an example.
 * (8) ``SGNLR.m`` -- SGNLR function for LogitisLap.
 * (9) ``getLambMaxCox.m`` -- getLambMax function for cv.
@@ -169,3 +170,40 @@ matlab -r Coxmain.m
 * (3) ``Spatial_validation_externaldata.ipynb`` -- Validate PRS gene on spatial dataset and compare PRS score with MammaPrint and OncotypeDX.
 
 <!--END_SECTION:news-->
+
+## Acknowledgements
+
+We sincerely thank **Buchan Liang** (Data Science, University of California, Davis) for carefully reviewing our code and pointing out some issues, which helped us debug CNet-Cox. We debugged four scripts. The model is unchanged.
+
+* ``Code/Matlab/costFunctionCox.m`` -- the Cox partial likelihood now follows Eq. (13) of the paper.
+* ``Code/Matlab/LogitisLapCox.m`` and ``Code/Matlab/cvCox.m`` -- the same fix for cross-validation; the cross-validation score now follows Eq. (14), and the risk sets use the survival time.
+* ``Code/R/CI_repeat.R`` (line 317) -- the event is now coded as ``status==1`` (1 = death, 0 = censored).
+
+**Note**: The files in *Data/Result* and the ``lambda_opt`` values in ``Coxmain*.m`` are those of the published analysis, obtained before this debug.
+
+### Run the debugged code
+
+Prepare running folder
+
+```bash
+cd CNet-Cox
+export RUN="$(cd .. && pwd)/CNetCox_run"
+mkdir -p "$RUN/CNetCox"
+cp -r Code/R Code/Matlab Data "$RUN/CNetCox/"
+mkdir -p "$RUN/CNetCox/Data/TCGA_NEW"   
+```
+
+**Debugged code.** Refit CNet-Cox with the reselected lambda (22.279; a few minutes), then run the same R script with the corrected event coding. The second ``sed`` expression sets the relative cut-off to 5.12e-4, i.e. an absolute coefficient above 1e-4.
+
+```bash
+cd "$RUN/CNetCox/Matlab"
+sed -e "s#^path = .*#path = '$RUN/CNetCox/Data/';#" -e "s/^lambda_opt = .*/lambda_opt = 22.279/" Coxmain3.m > Coxmain3_debug.m
+matlab -batch "Coxmain3_debug"
+
+cd "$RUN/CNetCox/R"
+sed -e "s#^path <- .*#path <- '$RUN/'#" -e "s/markerselect(3,5.15e-2)/markerselect(3,5.12e-4)/" -e "s/^# write.csv(marker3/write.csv(marker3/" -e "s/^# write.table(genedata2/write.table(genedata2/" CI_repeat.R | head -n 374 > CI_debug.R
+echo "print(length(marker3)); print(mul_coef)" >> CI_debug.R
+Rscript CI_debug.R
+```
+
+Expected: 68 connected genes (14 shared with the old version), C-index 0.933.
